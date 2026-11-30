@@ -1,19 +1,36 @@
-name: Build signed release APK
+name: Build signed release APK final
+
 on: workflow_dispatch
+
 permissions:
   contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix project files and add signing config
+
+      - name: Fix project files, JVM target and signing
         run: |
           if [ ! -f build.gradle ]; then
             printf "plugins {\n    id 'com.android.application' version '8.7.3' apply false\n    id 'org.jetbrains.kotlin.android' version '2.0.21' apply false\n}\n" > build.gradle
           fi
           rm -rf app/src/main/java/com/nayantaraa
+          rm -f .github/workflows/release-apk.yml
+          rm -rf github
+          sed -i 's/android:edgeColor=/android:endColor=/' app/src/main/res/drawable/orb_bg.xml
           cat > app/signing.gradle <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+
           if (System.getenv('RELEASE_KEYSTORE_PATH') != null) {
               android {
                   signingConfigs {
@@ -40,24 +57,29 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to change"; else git commit -m "Add signing config and fix build files" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to change"; else git commit -m "Fix JVM target and signing config" && git push; fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Ensure Android SDK 35
         run: |
           yes | sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null 2>&1 || true
+
       - name: Restore signing keystore
         uses: actions/cache@v4
         with:
           path: keystore/release.jks
           key: nayantara-keystore-v1
+
       - name: Create keystore if missing
         run: |
           mkdir -p keystore
@@ -67,6 +89,7 @@ jobs:
               -storepass uploader123 -keypass uploader123 \
               -dname "CN=Nayan Tara AI Agent, O=project9793, C=IN"
           fi
+
       - name: Build signed release APK
         env:
           RELEASE_KEYSTORE_PATH: keystore/release.jks
@@ -74,6 +97,7 @@ jobs:
           RELEASE_KEY_ALIAS: uploader
           RELEASE_KEY_PASSWORD: uploader123
         run: gradle assembleRelease --no-daemon
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
