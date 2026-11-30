@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#100D1C" android:padding="18dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="NAYAN TARA" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:id="@+id/statusLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI AGENT • READY" android:textColor="#BDA5FF" android:textSize="11sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/pageTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Your AI, ready to help" android:textColor="#FFFFFF" android:textSize="25sp" android:textStyle="bold" android:paddingTop="20dp" android:paddingBottom="12dp" />
+    <ScrollView android:id="@+id/chatScroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <TextView android:id="@+id/chatContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hi! I'm Nayan Tara. Ask me anything, or tap Live Voice to talk in Hindi or English.\n\nTry: ‘Help me plan my day’ or ‘Write an Android app prompt.’" android:textColor="#E8E2F5" android:textSize="16sp" android:lineSpacingExtra="5dp" android:padding="12dp" />
+    </ScrollView>
+    <EditText android:id="@+id/messageInput" android:layout_width="match_parent" android:layout_height="54dp" android:hint="Message Nayan Tara..." android:textColor="#FFFFFF" android:textColorHint="#928AA5" android:backgroundTint="#8063C8" android:padding="12dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:paddingTop="8dp">
+        <Button android:id="@+id/researchButton" android:layout_width="match_parent" android:layout_height="44dp" android:text="Web Research" android:layout_marginBottom="6dp" />
+        <Button android:id="@+id/sendButton" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="Send" />
+        <Button android:id="@+id/voiceButton" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="Live Voice" android:layout_marginStart="8dp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:paddingTop="10dp">
+        <Button android:id="@+id/homeTab" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="Home" />
+        <Button android:id="@+id/chatTab" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="Chat" />
+        <Button android:id="@+id/historyTab" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="History" />
+        <Button android:id="@+id/settingsTab" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="Settings" />
+    </LinearLayout>
+</LinearLayout>
